@@ -4456,7 +4456,7 @@ function overlay(className,title,body){
 }
 function openSettings(){
  const body=document.createElement('div');body.className='nv-settings-layout';
- body.innerHTML=\`
+ body.innerHTML=`
  <nav class="nv-settings-nav" aria-label="Разделы настроек">
   <button class="nv-tab active" data-tab="general"><span class="nv-zi" data-icon="settings"></span>Основные</button>
   <button class="nv-tab" data-tab="appearance"><span class="nv-zi" data-icon="palette"></span>Внешний вид</button>
@@ -4508,7 +4508,7 @@ function openSettings(){
    <button class="nv-reset" type="button">Сбросить настройки Novagram</button>
    <p class="nv-attribution">Иконки основаны на Solar by 480 Design, лицензия CC BY 4.0. Изменённая версия: icons-d2.</p>
   </section>
- </div>\`;
+ </div>`;
  const ui=overlay('nv-settings','Настройки Novagram',body),box=ui.box,root=document.documentElement;
  const defaults={style:'apple',theme:'light',glass:'on',accent:'#2f74e6',fontScale:'100',compact:false,avatars:true,animations:true,blur:'16',enterSend:true,groupMessages:true,linkPreview:true,autoPhotos:true,readReceipts:true,desktopNotifications:false,sounds:true,showOnline:true,lastSeen:true,privacyRead:true,reduceMotion:false,highContrast:false,largeText:false};
  const read=k=>{const v=localStorage.getItem('nv-pref-'+k);if(v===null)return defaults[k];return typeof defaults[k]==='boolean'?v==='true':v;};
