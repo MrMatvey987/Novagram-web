@@ -3430,6 +3430,22 @@ window.DEMO = {
   people: [],
   answers: null
 };
+// Restore only user-created data. Never seed fake contacts or conversations.
+try {
+  var savedLocal = JSON.parse(localStorage.getItem('novagram-local-data') || 'null');
+  if (savedLocal && Array.isArray(savedLocal.chats) && Array.isArray(savedLocal.people)) {
+    window.DEMO.chats = savedLocal.chats;
+    window.DEMO.people = savedLocal.people;
+  }
+} catch (_) {}
+function saveNovagramLocalData() {
+  try {
+    localStorage.setItem('novagram-local-data', JSON.stringify({
+      chats: window.DEMO.chats || [],
+      people: window.DEMO.people || []
+    }));
+  } catch (_) {}
+}
 
   /* ======== demo/messenger/app.js ======== */
 // The messenger demo: a list of chats and one chat, in the look set on <html>.
@@ -3779,6 +3795,7 @@ window.DEMO = {
   function remove(c, i) {
     var sc = app.querySelector('.z-scroll'), el = sc && sc.querySelector('.z-msg[data-i="' + i + '"]');
     c.messages[i].deleted = true;
+    saveNovagramLocalData();
     if (reply && reply.i === i) unanswer();
     relist();
     if (!el || !el.isConnected) return;
@@ -3886,6 +3903,7 @@ window.DEMO = {
   // a chat goes quiet, or speaks again; the button says which it does next
   function mute(c, b) {
     c.muted = !c.muted;
+    saveNovagramLocalData();
     if (b) {
       b.setAttribute('aria-pressed', String(c.muted));
       var ic = b.querySelector('.z-act-ic .z-i');
@@ -3919,6 +3937,7 @@ window.DEMO = {
         : '<label class="z-search">' + icon('search') + '<input type="search" data-ph-apple="Search" data-ph-pixel="Type a name" aria-label="Search people" data-focus></label>' +
           '<button class="z-row slim z-row-go" type="button" data-act="to-group"><span class="z-row-ico">' + icon('group') + '</span>' +
           '<span class="z-row-main"><span class="z-row-top"><b class="z-tc">New group</b></span></span></button>') +
+      (group ? '' : '<div class="z-contact-create"><input class="z-input" type="text" maxlength="48" placeholder="Имя нового собеседника" aria-label="Имя нового собеседника"><button class="z-btn" type="button" data-act="create-contact">Создать чат</button></div>') +
       people().map(function (p) { return person(p, group); }).join('') +
       '<p class="ms-none" hidden></p></div>';
   }
@@ -3948,7 +3967,15 @@ window.DEMO = {
       sheet.el.querySelector('[data-count]').textContent = n ? n + (n === 1 ? ' person' : ' people') : 'Choose people';
       sheet.el.querySelector('[data-act=create]').disabled = !n;
     } else if (b.dataset.person) go(b.dataset.person);
-    else if (b.dataset.act === 'to-group') step('group');
+    else if (b.dataset.act === 'create-contact') {
+      var field = sheet.el.querySelector('.z-contact-create .z-input');
+      var name = field && field.value.trim();
+      if (!name) { if (field) { field.focus(); field.setCustomValidity('Введите имя собеседника'); field.reportValidity(); } return; }
+      var id = 'local-' + Date.now().toString(36);
+      D.people.push({ id: id, name: name, online: false, seen: 'не в сети', messages: [] });
+      saveNovagramLocalData();
+      go(id);
+    } else if (b.dataset.act === 'to-group') step('group');
     else if (b.dataset.act === 'step-back') step('message', true);
     else if (b.dataset.act === 'create') create();
   }
@@ -3982,6 +4009,7 @@ window.DEMO = {
     var g = { id: 'g' + Date.now().toString(36), name: name, group: true, members: who.length + 1, time: time,
       messages: [{ day: 'Today', time: time }, { note: 'You created the group “' + name + '”' }] };
     D.chats.unshift(g);
+    saveNovagramLocalData();
     go(g.id);
   }
 
@@ -4152,6 +4180,7 @@ window.DEMO = {
     if (!c.messages.length) c.messages.push({ day: 'Today', time: time });
     c.messages.push(m);
     c.time = time;
+    saveNovagramLocalData();
     // the chat written in goes to the top of the list; a new one joins the list here
     var at = D.chats.indexOf(c);
     if (at) { if (at > 0) D.chats.splice(at, 1); D.chats.unshift(c); delete drafts[c.id]; }
@@ -4358,7 +4387,7 @@ var IMG = {
 .ms-chat .z-compose{left:50%!important;right:auto!important;width:min(760px,calc(100% - 32px))!important;transform:translateX(-50%)!important;box-sizing:border-box}
 .ms-side .ms-head{padding-top:18px}
 .ms-side .ms-list{padding-bottom:18px}
-.ms-side .ms-fab{display:none!important}
+.ms-side .ms-fab{display:flex!important}
 .z-page.panel{position:absolute!important;top:18px!important;right:18px!important;bottom:18px!important;left:auto!important;width:360px!important;max-width:calc(100vw - 36px);height:auto!important;resize:both;overflow:auto;border:1px solid color-mix(in srgb,var(--z-fg) 12%,transparent);border-radius:26px;background:var(--z-glass)!important;-webkit-backdrop-filter:var(--z-glass-fx);backdrop-filter:var(--z-glass-fx);box-shadow:var(--z-glass-edge),0 18px 55px rgba(0,0,0,.18)!important}
 .z-page.panel .z-page-in{height:100%;border-radius:inherit;overflow:hidden}
 .nv-settings,.nv-profile,.nv-call{position:fixed;z-index:9999;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 28px));max-height:min(80dvh,720px);overflow:auto;padding:22px;border-radius:28px;background:var(--z-menu);-webkit-backdrop-filter:var(--z-menu-fx);backdrop-filter:var(--z-menu-fx);box-shadow:var(--z-menu-edge);color:var(--z-fg)}
@@ -4371,8 +4400,11 @@ var IMG = {
 @media(max-width:759px){
  .ms-side{left:10px;top:10px;bottom:10px;width:min(88vw,380px)!important;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
  .ms-chat .z-lane{padding-left:14px!important;padding-top:82px!important}
- .ms-chat .z-compose{left:10px!important;width:calc(100% - 20px)!important}
+ .ms-chat .z-compose{left:10px!important;width:calc(100% - 20px)!important;right:auto!important;transform:none!important}
 }
+ .z-contact-create{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--z-sep)}
+ .z-contact-create .z-input{flex:1;min-width:0;width:1px}
+ .z-contact-create .z-btn{flex:none;padding:10px 12px;border:0;border-radius:12px;background:var(--z-accent);color:#fff;font:600 13px var(--z-font);cursor:pointer}
 </style>
 
 <style id="novagram-settings-v2">
@@ -4555,9 +4587,16 @@ function wire(){
    picker.addEventListener('change',()=>{
     const files=Array.from(picker.files||[]).filter(f=>f.type.startsWith('image/'));
     if(!files.length)return;
-    const picked=files.slice(0,10).map(f=>({src:URL.createObjectURL(f),alt:f.name,img:null}));
-    if(opts&&opts.onsend)opts.onsend(picked,'');
-    picker.remove();
+    Promise.all(files.slice(0,10).map(file=>new Promise(resolve=>{
+     const reader=new FileReader();
+     reader.onload=()=>resolve({src:String(reader.result),alt:file.name,img:null});
+     reader.onerror=()=>resolve(null);
+     reader.readAsDataURL(file);
+    }))).then(picked=>{
+     const usable=picked.filter(Boolean);
+     if(usable.length&&opts&&opts.onsend)opts.onsend(usable,'');
+     picker.remove();
+    });
    },{once:true});
    document.body.appendChild(picker);picker.click();
    return {close:()=>picker.remove()};
