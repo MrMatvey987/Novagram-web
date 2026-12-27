@@ -4184,6 +4184,7 @@ function saveNovagramLocalData() {
     // the chat written in goes to the top of the list; a new one joins the list here
     var at = D.chats.indexOf(c);
     if (at) { if (at > 0) D.chats.splice(at, 1); D.chats.unshift(c); delete drafts[c.id]; }
+    saveNovagramLocalData();
     zui.arrive(app.querySelector('.z-scroll'), function () { if (before) before(); unanswer(true); return place(c); }, fly);
     relist();
     answerLater(c, m);
