@@ -3996,9 +3996,14 @@ function saveNovagramLocalData() {
     if (e.target.type === 'search') {
       var first = sheet.el.querySelector('[data-person]:not([hidden])');
       if (first) { e.preventDefault(); go(first.dataset.person); }
+    } else if (e.target.closest('.z-contact-create')) {
+      e.preventDefault();
+      var createContactButton = sheet.el.querySelector('[data-act=create-contact]');
+      if (createContactButton) createContactButton.click();
     } else if (e.target.classList.contains('z-input')) {
       e.preventDefault();
-      if (!sheet.el.querySelector('[data-act=create]').disabled) create();
+      var createGroupButton = sheet.el.querySelector('[data-act=create]');
+      if (createGroupButton && !createGroupButton.disabled) create();
     }
   }
   function create() {
