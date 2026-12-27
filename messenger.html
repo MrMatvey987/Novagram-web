@@ -4568,7 +4568,7 @@ function wire(){
  },true);
  const search=document.querySelector('.ms-find input');if(search){search.placeholder='Поиск переписок';search.setAttribute('aria-label','Поиск переписок');}
  document.addEventListener('keydown',e=>{
-  if(e.key!=='Enter'||e.shiftKey||e.isComposing||localStorage.getItem('nv-pref-enterSend')!=='true')return;
+  if(e.key!=='Enter'||e.shiftKey||e.isComposing||localStorage.getItem('nv-pref-enterSend')==='false')return;
   if(!e.target.matches('.z-field textarea'))return;
   const send=document.querySelector('.z-compose .z-act[data-mode="send"]');
   if(send){e.preventDefault();send.click();}
