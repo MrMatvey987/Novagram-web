@@ -4567,9 +4567,20 @@ function wire(){
   if(label==='Видеозвонок'){e.preventDefault();e.stopImmediatePropagation();openCall(true);}
  },true);
  const search=document.querySelector('.ms-find input');if(search){search.placeholder='Поиск переписок';search.setAttribute('aria-label','Поиск переписок');}
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.shiftKey||e.isComposing||localStorage.getItem('nv-pref-enterSend')!=='true')return;
+  if(!e.target.matches('.z-field textarea'))return;
+  const send=document.querySelector('.z-compose .z-act[data-mode="send"]');
+  if(send){e.preventDefault();send.click();}
+ });
 }
 document.addEventListener('DOMContentLoaded',()=>{
- ['theme','style','glass'].forEach(k=>{const v=localStorage.getItem('nv-'+k);if(v)document.documentElement.dataset[k==='style'?'style':k]=v;});
+ const root=document.documentElement;
+ ['theme','style','glass'].forEach(k=>{const v=localStorage.getItem('nv-'+k);if(v)root.dataset[k]=v;});
+ const stored={accent:'--z-accent',fontScale:'--nv-font-scale',blur:'--nv-blur'};
+ Object.entries(stored).forEach(([k,css])=>{const v=localStorage.getItem('nv-pref-'+k);if(v!==null)root.style.setProperty(css,k==='fontScale'?String(Number(v)/100):k==='blur'?Number(v)+'px':v);});
+ const flags={compact:'nv-compact',avatars:'nv-hide-avatars',animations:'nv-no-animations',reduceMotion:'nv-reduce-motion',highContrast:'nv-high-contrast',largeText:'nv-large-text'};
+ Object.entries(flags).forEach(([k,cls])=>{const v=localStorage.getItem('nv-pref-'+k);if(v!==null){const enabled=k==='avatars'?v!=='true':v==='true';root.classList.toggle(cls,enabled);}});
  wire();
 });
 })();
