@@ -497,8 +497,7 @@ html:not([data-style=pixel]) .z-act[data-mode=rec] .z-act-send{inset:0;transitio
 .z-rec-bin{position:absolute;left:8px;top:50%;width:24px;height:24px;margin-top:-12px;fill:none;stroke:var(--z-in-meta);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:0;pointer-events:none}
 .z-rec-lid{transform-box:view-box;transform-origin:4px 6.5px}
 .z-field.z-recording{cursor:default}
-/* the field stretches over the paper clip while it records */.z-compose>.z-attach{transition:opacity .15s linear,scale .25s cubic-bezier(.2,0,0,1)}
-.z-compose:has(>.z-field.z-recording)>.z-attach{opacity:0;scale:.5;pointer-events:none}
+/* the field stretches over the paper clip while it records */.z-compose>.z-attach{transition:opacity .15s linear,scale .25s cubic-bezier(.2,0,0,1)}.z-compose:has(>.z-field.z-recording)>.z-attach{opacity:0;scale:.5;pointer-events:none}
 html:not([data-style=pixel]) .z-compose:has(>.z-field.z-recording)>.z-field{margin-left:-54px}
 .z-act[data-mode=mic],.z-act[data-mode=rec]{touch-action:none}
 /* the round button: it comes out of the voice button, so the middles of both are one point */
@@ -997,8 +996,7 @@ html[data-style=pixel] .z-av-on::after{width:12px;height:12px;right:0;bottom:0;b
   .ms-chat .z-compose{left:50%;right:auto;bottom:16px;width:min(780px,calc(100% - 32px));transform:translateX(-50%)}
   .ms-chat .z-back{visibility:hidden}
   html[data-style=pixel] .ms{padding:8px 8px 8px 0}
-  html[data-style=pixel] .ms-side{width:376px}
-  html[data-style=pixel] .ms-list .z-row{margin:0 8px;padding:8px 16px 8px 12px;border-radius:28px}
+  html[data-style=pixel] .ms-side{width:376px}  html[data-style=pixel] .ms-list .z-row{margin:0 8px;padding:8px 16px 8px 12px;border-radius:28px}
   html[data-style=pixel] .ms-chat{border-radius:24px;background:var(--z-card)}
   html[data-style=pixel] .ms-chat .z-bar{top:12px;left:12px;right:12px}
   html[data-style=pixel] .ms-chat .z-bar .z-who{margin-left:8px}   /* no back button here: the photo opens the island */
@@ -1497,8 +1495,7 @@ window.ZUI_ICONS = {"back":["<svg viewBox=\"0 0 24 24\" class=\"z-i-l\" style=\"
     if (open) open.close();   // a menu that was open
     var from = document.activeElement, scrim = document.createElement('div'), shut = false;    scrim.className = 'z-scrim z-ask-dim';
     document.body.appendChild(scrim);
-    document.body.appendChild(el);
-    function key(e) {
+    document.body.appendChild(el);    function key(e) {
       if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); return; }
       if (e.key !== 'Tab') return;
       var f = [].filter.call(el.querySelectorAll('button:not(:disabled),input'), function (x) { return x.offsetParent || x.type === 'checkbox'; });
@@ -1997,8 +1994,7 @@ window.ZUI_ICONS = {"back":["<svg viewBox=\"0 0 24 24\" class=\"z-i-l\" style=\"
     nu.animate([{ opacity: 0, transform: 'translateY(.5em)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: SOFT });    if (box) {
       var w1 = box.getBoundingClientRect().width;
       if (Math.abs(w1 - w0) > 0.5) box.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], { duration: 280, easing: SOFT });
-    }
-    return nu;
+    }    return nu;
   };
   /**
    * The number of new messages on a row or a button (<em class="z-count"> at the end of holder). The first one pops in on a spring,
@@ -2497,8 +2493,7 @@ window.ZUI_ICONS = {"back":["<svg viewBox=\"0 0 24 24\" class=\"z-i-l\" style=\"
     // how much is heard: the colour goes right inside a bar, not a bar at a time
     m.p = zui.spring(0, function (v) { var x = clamp(v); on.style.clipPath = 'inset(0 ' + ((1 - x) * 100).toFixed(3) + '% 0 0)'; at.style.left = (x * 100).toFixed(3) + '%'; }, { tempo: 26, bounce: 0.95 });
     // a new speed comes from below, the old one leaves upward
-    var cur = chip.firstChild, old = null;
-    m.lab = zui.spring(1, function (v) {
+    var cur = chip.firstChild, old = null;    m.lab = zui.spring(1, function (v) {
       if (old) { old.style.transform = 'translateY(' + px(-9 * v) + ')'; old.style.opacity = clamp(1 - v * 1.6).toFixed(3); if (v >= 1) { old.remove(); old = null; } }
       cur.style.transform = 'translateY(' + px(9 * (1 - v)) + ')'; cur.style.opacity = clamp(v * 1.6 - 0.2).toFixed(3);
     }, { tempo: 20 });
@@ -2997,8 +2992,7 @@ window.ZUI_ICONS = {"back":["<svg viewBox=\"0 0 24 24\" class=\"z-i-l\" style=\"
         '<rect x="16.6" y="23.6" width="13.6" height="4.6" rx="2.3" fill="' + Y + '"' + E + '/>' +
         '<rect x="16.6" y="19.4" width="14.6" height="4.6" rx="2.3" fill="' + Y + '"' + E + '/>' +
         '<rect x="16.6" y="15.2" width="15.4" height="4.6" rx="2.3" fill="' + Y + '"' + E + '/>';
-    },
-    haha: function (id) {
+    },    haha: function (id) {
       return faceBase(id) +
         '<path d="M9.4 12.4l4.4 2.5-4.4 2.5M26.6 12.4l-4.4 2.5 4.4 2.5" fill="none" stroke="' + FACE + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
         '<path d="M8.8 20.4h18.4c0 5.2-4.1 9.2-9.2 9.2s-9.2-4-9.2-9.2z" fill="' + FACE + '"/>' +
@@ -3497,8 +3491,7 @@ window.DEMO = {
   // A rule with several answers gives them in turn
   answers: {
     rules: [
-      { words: ['thanks', 'thank', 'thx'], text: ['Any time', 'Of course'] },
-      { words: ['sent', 'paid', 'money', 'half', 'transfer'], text: 'Got it, thank you' },
+      { words: ['thanks', 'thank', 'thx'], text: ['Any time', 'Of course'] },      { words: ['sent', 'paid', 'money', 'half', 'transfer'], text: 'Got it, thank you' },
       { words: ['when', 'date', 'march', 'dates'], text: 'The 12th to the 17th. We fly in the evening' },
       { words: ['lisbon', 'alfama', 'terrace', 'flat', 'trip', 'view'], text: ['I cannot wait. The terrace gets the sun all evening', 'Same. I keep looking at the photos'] },
       { words: ['call', 'talk'], text: 'Give me ten minutes and I will call you' },
@@ -3997,8 +3990,7 @@ window.DEMO.chats = []; window.DEMO.people = [];
       (tick ? '<span class="z-check" aria-hidden="true">' + icon('check') + '</span>' : '') + '</button>';
   }
   // what the sheet shows; stepped: "New group" opened from "New message", so back goes there
-  function pick(mode, stepped) {
-    var group = mode === 'group';
+  function pick(mode, stepped) {    var group = mode === 'group';
     return '<header class="z-sheet-head">' +
       '<button class="z-ib z-only-pixel" type="button" ' + (stepped ? 'data-act="step-back"' : 'data-close') + ' aria-label="Back">' + icon('back') + '</button>' +
       (stepped ? '<button class="z-top-btn z-only-apple" type="button" data-act="step-back">' + icon('back') + 'Back</button>'
@@ -4451,6 +4443,8 @@ var IMG = {
 .ms-side .ms-head{padding-top:18px}
 .ms-side .ms-list{padding-bottom:18px}
 .ms-side .ms-fab{display:none!important}
+.z-page.panel{position:absolute!important;top:18px!important;right:18px!important;bottom:18px!important;left:auto!important;width:360px!important;max-width:calc(100vw - 36px);height:auto!important;resize:both;overflow:auto;border:1px solid color-mix(in srgb,var(--z-fg) 12%,transparent);border-radius:26px;background:var(--z-glass)!important;-webkit-backdrop-filter:var(--z-glass-fx);backdrop-filter:var(--z-glass-fx);box-shadow:var(--z-glass-edge),0 18px 55px rgba(0,0,0,.18)!important}
+.z-page.panel .z-page-in{height:100%;border-radius:inherit;overflow:hidden}
 .nv-settings,.nv-profile,.nv-call{position:fixed;z-index:9999;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 28px));max-height:min(80dvh,720px);overflow:auto;padding:22px;border-radius:28px;background:var(--z-menu);-webkit-backdrop-filter:var(--z-menu-fx);backdrop-filter:var(--z-menu-fx);box-shadow:var(--z-menu-edge);color:var(--z-fg)}
 .nv-settings h2,.nv-profile h2,.nv-call h2{margin:0 0 18px;font-size:21px}
 .nv-settings label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--z-sep)}
@@ -4519,6 +4513,21 @@ function openCall(video){
  ui.box.querySelector('.nv-close').addEventListener('click',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());});
 }
 function wire(){
+ if(window.zui){
+  window.zui.photos=function(_gallery,opts){
+   const picker=document.createElement('input');
+   picker.type='file';picker.accept='image/*';picker.multiple=true;
+   picker.addEventListener('change',()=>{
+    const files=Array.from(picker.files||[]).filter(f=>f.type.startsWith('image/'));
+    if(!files.length)return;
+    const picked=files.slice(0,10).map(f=>({src:URL.createObjectURL(f),alt:f.name,img:null}));
+    if(opts&&opts.onsend)opts.onsend(picked,'');
+    picker.remove();
+   },{once:true});
+   document.body.appendChild(picker);picker.click();
+   return {close:()=>picker.remove()};
+  };
+ }
  translate(document.body);
  const observer=new MutationObserver(()=>translate(document.body));observer.observe(document.body,{subtree:true,childList:true,characterData:true});
  document.addEventListener('click',e=>{
