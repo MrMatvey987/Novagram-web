@@ -4374,6 +4374,39 @@ var IMG = {
  .ms-chat .z-compose{left:10px!important;width:calc(100% - 20px)!important}
 }
 </style>
+
+<style id="novagram-settings-v2">
+.nv-settings{width:min(760px,calc(100vw - 28px));max-height:min(86dvh,820px);padding:22px}
+.nv-settings-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;min-height:400px}
+.nv-settings-nav{display:flex;flex-direction:column;gap:4px;padding-right:10px;border-right:1px solid var(--z-sep)}
+.nv-tab{display:flex;align-items:center;gap:11px;width:100%;min-height:42px;padding:8px 11px;border:0;border-radius:12px;background:transparent;color:var(--z-fg);text-align:left;cursor:pointer}
+.nv-tab.active{background:var(--z-tonal);color:var(--z-on-tonal)}
+.nv-zi{display:inline-block;flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--nv-icon-url) center/contain no-repeat;mask:var(--nv-icon-url) center/contain no-repeat}
+.nv-settings-pages{min-width:0;max-height:64dvh;overflow:auto;padding:0 4px 8px}
+.nv-settings-page{display:none}.nv-settings-page.active{display:block}
+.nv-settings-page h3{margin:0 0 4px;font-size:19px}.nv-hint{margin:0 0 12px;color:var(--z-muted);font-size:13px;line-height:1.45}
+.nv-setting{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:9px 2px;border-bottom:1px solid var(--z-sep)}
+.nv-setting>span{display:flex;flex-direction:column;gap:3px;min-width:0}.nv-setting b{font-size:14px;font-weight:600}.nv-setting small{color:var(--z-muted);font-size:12px;line-height:1.35}
+.nv-setting select{max-width:175px;border:1px solid var(--z-sep);border-radius:10px;padding:8px 10px;background:var(--z-fill);color:var(--z-fg)}
+.nv-setting input[type=checkbox]{width:19px;height:19px;accent-color:var(--z-accent);flex:none}
+.nv-setting input[type=color]{width:42px;height:32px;padding:2px;border:1px solid var(--z-sep);border-radius:9px;background:var(--z-fill)}
+.nv-setting input[type=range]{width:120px;accent-color:var(--z-accent)}
+.nv-note,.nv-info-row{margin-top:12px;padding:12px;border-radius:12px;background:var(--z-fill);font-size:13px;color:var(--z-muted)}
+.nv-info-row{display:flex;justify-content:space-between;gap:10px}.nv-info-row b{color:var(--z-fg)}
+.nv-reset{margin-top:18px;padding:11px 14px;border:0;border-radius:12px;background:var(--z-danger);color:#fff;cursor:pointer}
+.nv-attribution{margin-top:14px;color:var(--z-muted);font-size:11px;line-height:1.45}
+html{--nv-font-scale:1;--nv-blur:16px}
+body{font-size:calc(17px * var(--nv-font-scale))}
+html[data-style=pixel] body{font-size:calc(16px * var(--nv-font-scale))}
+.nv-compact .z-row{min-height:58px;padding-top:5px;padding-bottom:5px}
+.nv-hide-avatars .z-av,.nv-hide-avatars .z-av-on{display:none!important}
+.nv-no-animations *,html.nv-reduce-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.nv-high-contrast{--z-muted:var(--z-fg);--z-sep:color-mix(in srgb,var(--z-fg) 35%,transparent)}
+.nv-large-text body{font-size:calc(19px * var(--nv-font-scale))}
+.z-glass{backdrop-filter:blur(var(--nv-blur,16px)) saturate(1.75);-webkit-backdrop-filter:blur(var(--nv-blur,16px)) saturate(1.75)}
+@media(max-width:620px){.nv-settings{padding:16px}.nv-settings-layout{grid-template-columns:1fr;gap:10px;min-height:0}.nv-settings-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--z-sep);padding:0 0 8px}.nv-tab{width:auto;flex:none;min-height:38px;white-space:nowrap;font-size:13px}.nv-settings-pages{max-height:58dvh}}
+</style>
+
 <script id="novagram-russian-and-controls">
 (function(){
 'use strict';
@@ -4410,11 +4443,84 @@ function overlay(className,title,body){
  document.body.append(scrim,box);return {box,close};
 }
 function openSettings(){
- const body=document.createElement('div');
- body.innerHTML='<label>Язык <select id="nv-lang"><option value="ru">Русский</option></select></label><label>Тема <select id="nv-theme"><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label><label>Дизайн <select id="nv-style"><option value="apple">Apple</option><option value="pixel">Pixel</option></select></label><label>Жидкое стекло <select id="nv-glass"><option value="on">Включено</option><option value="off">Выключено</option></select></label><p>Оригинальные стили Apple, Pixel и Liquid Glass сохранены.</p>';
- const ui=overlay('nv-settings','Настройки Novagram',body);
- const set=(id,key)=>{const el=ui.box.querySelector('#'+id);el.value=document.documentElement.dataset[key]||({theme:'light',style:'apple',glass:'on'}[key]);el.addEventListener('change',()=>{applyStyle(key==='style'?el.value:null,key==='theme'?el.value:null,key==='glass'?el.value:null);localStorage.setItem('nv-'+key,el.value);});};
- set('nv-theme','theme');set('nv-style','style');set('nv-glass','glass');
+ const body=document.createElement('div');body.className='nv-settings-layout';
+ body.innerHTML=\`
+ <nav class="nv-settings-nav" aria-label="Разделы настроек">
+  <button class="nv-tab active" data-tab="general"><span class="nv-zi" data-icon="settings"></span>Основные</button>
+  <button class="nv-tab" data-tab="appearance"><span class="nv-zi" data-icon="palette"></span>Внешний вид</button>
+  <button class="nv-tab" data-tab="chats"><span class="nv-zi" data-icon="chat-round"></span>Чаты</button>
+  <button class="nv-tab" data-tab="notifications"><span class="nv-zi" data-icon="bell"></span>Уведомления</button>
+  <button class="nv-tab" data-tab="privacy"><span class="nv-zi" data-icon="shield-check"></span>Приватность</button>
+  <button class="nv-tab" data-tab="accessibility"><span class="nv-zi" data-icon="accessibility"></span>Доступность</button>
+  <button class="nv-tab" data-tab="data"><span class="nv-zi" data-icon="database"></span>Данные</button>
+ </nav>
+ <div class="nv-settings-pages">
+  <section class="nv-settings-page active" data-page="general"><h3>Основные</h3><p class="nv-hint">Общие параметры Novagram.</p>
+   <label class="nv-setting"><span><b>Язык интерфейса</b><small>Язык приложения</small></span><select disabled><option>Русский</option></select></label>
+   <label class="nv-setting"><span><b>Стиль интерфейса</b><small>Внешний вид элементов</small></span><select data-setting="style"><option value="apple">Apple</option><option value="pixel">Pixel / Material</option></select></label>
+   <label class="nv-setting"><span><b>Тема</b><small>Светлая или тёмная</small></span><select data-setting="theme"><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label>
+   <label class="nv-setting"><span><b>Жидкое стекло</b><small>Размытие и полупрозрачные панели</small></span><select data-setting="glass"><option value="on">Включено</option><option value="off">Выключено</option></select></label>
+  </section>
+  <section class="nv-settings-page" data-page="appearance"><h3>Внешний вид</h3><p class="nv-hint">Настрой интерфейс под себя.</p>
+   <label class="nv-setting"><span><b>Акцентный цвет</b><small>Цвет кнопок и выделения</small></span><input type="color" data-setting="accent" value="#2f74e6"></label>
+   <label class="nv-setting"><span><b>Размер текста</b><small><output data-output="fontScale">100%</output></small></span><input type="range" min="85" max="125" step="5" data-setting="fontScale"></label>
+   <label class="nv-setting"><span><b>Компактный список чатов</b><small>Уменьшить расстояние между строками</small></span><input type="checkbox" data-setting="compact"></label>
+   <label class="nv-setting"><span><b>Показывать аватары</b><small>Фотографии и инициалы собеседников</small></span><input type="checkbox" data-setting="avatars"></label>
+   <label class="nv-setting"><span><b>Анимации интерфейса</b><small>Плавные переходы и эффекты</small></span><input type="checkbox" data-setting="animations"></label>
+   <label class="nv-setting"><span><b>Интенсивность размытия</b><small><output data-output="blur">16 px</output></small></span><input type="range" min="0" max="28" step="2" data-setting="blur"></label>
+  </section>
+  <section class="nv-settings-page" data-page="chats"><h3>Чаты</h3><p class="nv-hint">Поведение переписок и сообщений.</p>
+   <label class="nv-setting"><span><b>Отправка по Enter</b><small>Shift + Enter для новой строки</small></span><input type="checkbox" data-setting="enterSend"></label>
+   <label class="nv-setting"><span><b>Группировать сообщения</b><small>Объединять подряд идущие сообщения</small></span><input type="checkbox" data-setting="groupMessages"></label>
+   <label class="nv-setting"><span><b>Предпросмотр ссылок</b><small>Карточки ссылок, если поддерживаются</small></span><input type="checkbox" data-setting="linkPreview"></label>
+   <label class="nv-setting"><span><b>Автозагрузка фотографий</b><small>Параметр локального демо</small></span><input type="checkbox" data-setting="autoPhotos"></label>
+   <label class="nv-setting"><span><b>Подтверждения прочтения</b><small>Локальная настройка отображения статуса</small></span><input type="checkbox" data-setting="readReceipts"></label>
+  </section>
+  <section class="nv-settings-page" data-page="notifications"><h3>Уведомления</h3><p class="nv-hint">Управление уведомлениями браузера.</p>
+   <label class="nv-setting"><span><b>Уведомления рабочего стола</b><small>Браузер запросит разрешение</small></span><input type="checkbox" data-setting="desktopNotifications"></label>
+   <label class="nv-setting"><span><b>Звуки интерфейса</b><small>Настройка звуковых сигналов</small></span><input type="checkbox" data-setting="sounds"></label>
+   <div class="nv-note" data-notification-state>Разрешение браузера: не запрошено.</div>
+  </section>
+  <section class="nv-settings-page" data-page="privacy"><h3>Приватность</h3><p class="nv-hint">Настройки сохраняются в этом браузере. Серверной синхронизации в демо нет.</p>
+   <label class="nv-setting"><span><b>Показывать статус «В сети»</b><small>Локальный параметр интерфейса</small></span><input type="checkbox" data-setting="showOnline"></label>
+   <label class="nv-setting"><span><b>Показывать время последнего посещения</b><small>Локальный параметр интерфейса</small></span><input type="checkbox" data-setting="lastSeen"></label>
+   <label class="nv-setting"><span><b>Показывать отметки прочтения</b><small>Локальный параметр интерфейса</small></span><input type="checkbox" data-setting="privacyRead"></label>
+  </section>
+  <section class="nv-settings-page" data-page="accessibility"><h3>Доступность</h3><p class="nv-hint">Сделай интерфейс удобнее для чтения и управления.</p>
+   <label class="nv-setting"><span><b>Уменьшить движение</b><small>Отключить большую часть анимаций</small></span><input type="checkbox" data-setting="reduceMotion"></label>
+   <label class="nv-setting"><span><b>Повышенный контраст</b><small>Сделать границы и текст заметнее</small></span><input type="checkbox" data-setting="highContrast"></label>
+   <label class="nv-setting"><span><b>Крупный текст</b><small>Увеличить базовый размер текста</small></span><input type="checkbox" data-setting="largeText"></label>
+  </section>
+  <section class="nv-settings-page" data-page="data"><h3>Данные и приложение</h3><p class="nv-hint">Novagram работает в демонстрационном режиме без сервера. Настройки хранятся локально.</p>
+   <div class="nv-info-row"><span>Хранилище настроек</span><b>Этот браузер</b></div><div class="nv-info-row"><span>Набор иконок</span><b>Zentiba · Solar</b></div>
+   <button class="nv-reset" type="button">Сбросить настройки Novagram</button>
+   <p class="nv-attribution">Иконки основаны на Solar by 480 Design, лицензия CC BY 4.0. Изменённая версия: icons-d2.</p>
+  </section>
+ </div>\`;
+ const ui=overlay('nv-settings','Настройки Novagram',body),box=ui.box,root=document.documentElement;
+ const defaults={style:'apple',theme:'light',glass:'on',accent:'#2f74e6',fontScale:'100',compact:false,avatars:true,animations:true,blur:'16',enterSend:true,groupMessages:true,linkPreview:true,autoPhotos:true,readReceipts:true,desktopNotifications:false,sounds:true,showOnline:true,lastSeen:true,privacyRead:true,reduceMotion:false,highContrast:false,largeText:false};
+ const read=k=>{const v=localStorage.getItem('nv-pref-'+k);if(v===null)return defaults[k];return typeof defaults[k]==='boolean'?v==='true':v;};
+ function apply(k,v){
+  if(['style','theme','glass'].includes(k)){applyStyle(k==='style'?v:null,k==='theme'?v:null,k==='glass'?v:null);localStorage.setItem('nv-'+k,v);}
+  if(k==='accent')root.style.setProperty('--z-accent',v);
+  if(k==='fontScale')root.style.setProperty('--nv-font-scale',Number(v)/100);
+  if(k==='blur')root.style.setProperty('--nv-blur',Number(v)+'px');
+  if(k==='compact')root.classList.toggle('nv-compact',!!v);
+  if(k==='avatars')root.classList.toggle('nv-hide-avatars',!v);
+  if(k==='animations')root.classList.toggle('nv-no-animations',!v);
+  if(k==='reduceMotion')root.classList.toggle('nv-reduce-motion',!!v);
+  if(k==='highContrast')root.classList.toggle('nv-high-contrast',!!v);
+  if(k==='largeText')root.classList.toggle('nv-large-text',!!v);
+ }
+ box.querySelectorAll('[data-setting]').forEach(el=>{
+  const k=el.dataset.setting,v=read(k);if(el.type==='checkbox')el.checked=!!v;else el.value=v;apply(k,v);
+  el.addEventListener('input',()=>{const value=el.type==='checkbox'?el.checked:el.value;localStorage.setItem('nv-pref-'+k,String(value));apply(k,value);const out=box.querySelector('[data-output="'+k+'"]');if(out)out.textContent=k==='blur'?value+' px':value+'%';});
+  el.addEventListener('change',()=>{if(k==='desktopNotifications'&&el.checked&&'Notification'in window)Notification.requestPermission().then(p=>{const n=box.querySelector('[data-notification-state]');if(n)n.textContent='Разрешение браузера: '+(p==='granted'?'разрешено':p==='denied'?'запрещено':'не выдано')+'.';});});
+ });
+ box.querySelectorAll('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{box.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===tab));box.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===tab.dataset.tab));}));
+ const n=box.querySelector('[data-notification-state]');if(n)n.textContent='Разрешение браузера: '+(!('Notification'in window)?'не поддерживается':Notification.permission==='default'?'не запрошено':Notification.permission==='granted'?'разрешено':'запрещено')+'.';
+ box.querySelector('.nv-reset').addEventListener('click',()=>{Object.keys(defaults).forEach(k=>{localStorage.removeItem('nv-pref-'+k);if(['style','theme','glass'].includes(k))localStorage.removeItem('nv-'+k);apply(k,defaults[k]);});box.querySelectorAll('[data-setting]').forEach(el=>{const v=defaults[el.dataset.setting];if(el.type==='checkbox')el.checked=!!v;else el.value=v;});box.querySelectorAll('[data-output]').forEach(el=>el.textContent=el.dataset.output==='blur'?'16 px':'100%');});
+ box.querySelectorAll('[data-icon]').forEach(el=>{const name=el.dataset.icon;el.style.setProperty('--nv-icon-url','url("https://cdn.jsdelivr.net/gh/millkivey/zentiba-icons@1/icons/solar/bold/'+name+'.svg")');});
 }
 function openCall(video){
  const body=document.createElement('div');
