@@ -3426,87 +3426,11 @@ addEventListener('DOMContentLoaded', function () {
 /* ======== demo/messenger/data.js ======== */
 // Demo people and messages. Nothing here is real: names, words and photos are made up for the demo.
 window.DEMO = {
-  chats: [
-    {
-      id: 'mia', name: 'Mia Torres', photo: IMG['img/f3.webp'], online: true, time: '9:41',
-      profile: { phone: '+1 415 555 0142', user: 'miatorres', bio: 'Trains, old maps and strong coffee' },
-      messages: [
-        { day: 'Today', time: '9:12' },
-        { from: 'in', time: '9:12', text: 'Are you still up for Lisbon in March?' },
-        { from: 'in', time: '9:12', text: 'Found a flat in Alfama with a big terrace' },
-        { from: 'in', time: '9:13', photo: IMG['img/houses.webp'], alt: 'Colourful houses on a hill', text: "Here's the view from it" },
-        { from: 'out', time: '9:20', text: 'That street looks unreal', read: true },
-        { from: 'out', time: '9:20', text: 'How much per night?', read: true },
-        { from: 'in', time: '9:31', voice: { dur: 14, fresh: true } },
-        { from: 'out', time: '9:38', text: 'Fine by me. Five nights then', read: true },
-        { from: 'out', time: '9:41', text: 'Booked. Sending you my half now', read: true, react: { theirs: 'heart', who: 'Mia' } }
-      ]
-    },
-    { id: 'design', name: 'Design team', group: true, members: 6, profile: { bio: 'Icons, screens and the Friday review' }, time: '9:27', unread: 3, last: { from: 'Leo', text: 'New icons are in the shared folder' } },
-    { id: 'noah', name: 'Noah', time: '8:55', unread: 1, messages: [
-        { day: 'Today', time: '8:40' },
-        { from: 'out', time: '8:40', text: 'Are we still on for lunch?', read: true },
-        { from: 'in', time: '8:55', voice: { dur: 6, seed: 3, fresh: true } }
-      ] },
-    { id: 'run', name: 'Sunday runs', group: true, members: 14, profile: { bio: 'Every Sunday at 8:00 by the river. Easy pace, no one is left behind' }, photo: IMG['img/f1.webp'], time: 'Yesterday', unread: 12, muted: true, last: { from: 'Kai', text: 'Same place, 8:00. Bring water, it will be hot' } },
-    { id: 'ava', name: 'Ava', photo: IMG['img/f0.webp'], seen: 'last seen yesterday', time: 'Yesterday', messages: [
-        { day: 'Yesterday', time: '17:45' },
-        { from: 'in', time: '17:45', text: 'How was the beach?' },
-        { from: 'out', time: '17:52', photo: IMG['img/lagoon.webp'], alt: 'Sunset over a lagoon through water drops', read: true }
-      ] },
-    { id: 'dad', name: 'Dad', seen: 'last seen today at 7:02', time: 'Tue', messages: [
-        { day: 'Tuesday', time: '19:02' },
-        { from: 'in', time: '19:02', text: 'What time is your flight on Friday?' },
-        { from: 'out', time: '19:10', text: 'Boarding at 6, landing around 9', read: true },
-        { from: 'in', time: '19:11', text: 'Call me when you land' }
-      ] },
-    { id: 'lucas', name: 'Lucas', time: 'Tue', messages: [
-        { day: 'Tuesday', time: '16:20' },
-        { from: 'in', time: '16:20', text: 'Dinner at the new place on Friday?' },
-        { from: 'out', time: '16:24', text: 'See you at 7', read: true }
-      ] },
-    { id: 'grace', name: 'Grace', photo: IMG['img/f2.webp'], time: 'Mon', messages: [
-        { day: 'Monday', time: '18:04' },
-        { from: 'out', time: '18:04', text: 'Did you take my umbrella by mistake?', read: true },
-        { from: 'in', time: '18:12', text: "I don't think so, let me look" },
-        { from: 'in', time: '18:31', text: 'Found it, it was in my bag the whole time' }
-      ] },
-    { id: 'emma', name: 'Emma', seen: 'last seen Monday', time: 'Mon', messages: [
-        { day: 'Monday', time: '11:05' },
-        { from: 'in', time: '11:05', text: 'Here are the tickets for Saturday' },
-        { from: 'out', time: '11:09', text: 'Thanks, got it' }
-      ] },
-    { id: 'daniel', name: 'Daniel', time: 'Sun', messages: [
-        { day: 'Sunday', time: '20:14' },
-        { from: 'out', time: '20:14', text: 'Sent you the plans for the kitchen', read: true },
-        { from: 'in', time: '21:02', text: 'Can you send the file again?' }      ] }
-  ],
-  // what someone online answers in the demo: the first rule with a word of yours, else the next of the rest.
-  // A rule with several answers gives them in turn
-  answers: {
-    rules: [
-      { words: ['thanks', 'thank', 'thx'], text: ['Any time', 'Of course'] },      { words: ['sent', 'paid', 'money', 'half', 'transfer'], text: 'Got it, thank you' },
-      { words: ['when', 'date', 'march', 'dates'], text: 'The 12th to the 17th. We fly in the evening' },
-      { words: ['lisbon', 'alfama', 'terrace', 'flat', 'trip', 'view'], text: ['I cannot wait. The terrace gets the sun all evening', 'Same. I keep looking at the photos'] },
-      { words: ['call', 'talk'], text: 'Give me ten minutes and I will call you' },
-      { words: ['hi', 'hello', 'hey'], text: 'Hey! Good to hear from you' },
-      { words: ['?'], text: ['Good question. Let me check and come back to you', 'Not sure yet, I will tell you tonight'] }
-    ],    photo: 'That looks beautiful. Where is it?',
-    voice: 'On the train now, I will listen in a bit',
-    rest: ['Sounds good', 'Ha, true', 'Deal', 'Makes sense', 'Okay, see you then']
-  },
-  // people in the address book you have not written to yet
-  people: [
-    { id: 'chloe', name: 'Chloe Martin', seen: 'last seen yesterday' },
-    { id: 'ethan', name: 'Ethan Brooks', online: true },
-    { id: 'hannah', name: 'Hannah Kim', seen: 'last seen 2 hours ago' },
-    { id: 'omar', name: 'Omar Haddad' },
-    { id: 'sofia', name: 'Sofia Rossi', seen: 'last seen Tuesday' },
-    { id: 'liam', name: 'Liam Walsh' }
-  ]
+  chats: [],
+  people: [],
+  answers: null
 };
 
-window.DEMO.chats = []; window.DEMO.people = [];
   /* ======== demo/messenger/app.js ======== */
 // The messenger demo: a list of chats and one chat, in the look set on <html>.
 (function () {
@@ -4120,7 +4044,7 @@ window.DEMO.chats = []; window.DEMO.people = [];
       nu.querySelector('.z-lane').animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 40, easing: E, fill: 'backwards' });
       return;
     }
-    current = open ? open.id : wide.matches ? current || D.chats[0].id : null;
+    current = open ? open.id : wide.matches ? (current || (D.chats.length ? D.chats[0].id : null)) : null;
     if (open && open.unread) open.unread = 0;
     app.dataset.view = open ? 'chat' : 'list';
     app.classList.remove('ms-going');
@@ -4431,7 +4355,7 @@ var IMG = {
 .ms-side{position:absolute!important;z-index:30!important;left:18px;top:18px;bottom:18px;width:clamp(300px,32vw,420px)!important;height:auto!important;max-width:calc(100vw - 36px);max-height:calc(100dvh - 36px);min-height:260px;resize:both;overflow:auto;border:1px solid color-mix(in srgb,var(--z-fg) 12%,transparent);border-radius:26px;background:var(--z-glass)!important;-webkit-backdrop-filter:var(--z-glass-fx);backdrop-filter:var(--z-glass-fx);box-shadow:var(--z-glass-edge),0 18px 55px rgba(0,0,0,.16)!important}
 .ms-chat{position:absolute!important;inset:0 0 0 0;min-width:0}
 .ms-chat .z-lane{padding-left:clamp(340px,35vw,460px)!important;max-width:none!important}
-.ms-chat .z-compose{left:clamp(340px,35vw,460px)!important;width:min(760px,calc(100% - clamp(340px,35vw,460px) - 24px))!important;transform:none!important}
+.ms-chat .z-compose{left:50%!important;right:auto!important;width:min(760px,calc(100% - 32px))!important;transform:translateX(-50%)!important;box-sizing:border-box}
 .ms-side .ms-head{padding-top:18px}
 .ms-side .ms-list{padding-bottom:18px}
 .ms-side .ms-fab{display:none!important}
